@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamPC — Simulador de Montagem de PC</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Chart.js (para gráficos de estabilidade e desempenho) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Estilo energético -->
+  <link href="css/style.css" rel="stylesheet">
+
+  </style>
+</head>
+<body>
+  <div class="container-fluid bg-dark text-light min-vh-100 py-4">
+    <header class="text-center mb-5 energy-header">
+      <h1 class="display-5 fw-bold text-accent">⚡ DreamPC</h1>
+      <p class="lead text-secondary">O melhor simulador de PC do Brasil</p>
+    </header>
+
+    <div class="container">
+      <div class="row">
+        <!-- Seletor de peças -->
+        <div class="col-md-6 mb-5">
+          <div class="p-4 rounded shadow energy-panel">
+            <h2 class="mb-3 text-accent">Selecione as Peças</h2>
+
+            <!-- Botões AMD / NVIDIA / Todas -->
+            <div class="mb-3 d-flex gap-2">
+              <button type="button" class="btn btn-danger" id="filter-amd">AMD</button>
+              <button type="button" class="btn btn-primary" id="filter-nvidia">NVIDIA</button>
+              <button type="button" class="btn btn-secondary" id="filter-all">Todas</button>
+            </div>
+            
+            <!-- Placa de Vídeo -->
+            <div class="mb-3">
+              <label for="gpu-select" class="form-label">Placa de Vídeo:</label>
+              <select id="gpu-select" class="form-select">
+                <option value="">-- Selecione uma placa de vídeo --</option>
+                <option value="RTX3070" data-price="3000" data-power="220" data-score="100">NVIDIA GeForce RTX 3070 (220W)</option>
+                <option value="RTX3060" data-price="2000" data-power="170" data-score="85">NVIDIA GeForce RTX 3060 (170W)</option>
+                <option value="RX6600" data-price="1500" data-power="132" data-score="70">AMD Radeon RX 6600 (132W)</option>
+                <option value="GTX1660" data-price="1300" data-power="120" data-score="50">NVIDIA GeForce GTX 1660 (120W)</option>
+              </select>
+            </div>
+
+            <!-- Outros selects de peças -->
+            <div class="mb-3">
+              <label for="motherboard-select" class="form-label">Placa-mãe:</label>
+              <select id="motherboard-select" class="form-select">
+                <option value="">-- Selecione uma placa-mãe --</option>
+                <option value="ASUSB450" data-price="800" data-socket="AM4">ASUS Prime B450M (Socket AM4)</option>
+                <option value="MSIB550" data-price="900" data-socket="AM4">MSI B550M (Socket AM4)</option>
+                <option value="GIGAZ490" data-price="1000" data-socket="LGA1200">Gigabyte Z490 (Socket LGA1200)</option>
+                <option value="ASROCKZ590" data-price="1100" data-socket="LGA1200">ASRock Z590 (Socket LGA1200)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="cpu-select" class="form-label">Processador:</label>
+              <select id="cpu-select" class="form-select">
+                <option value="">-- Selecione um processador --</option>
+                <option value="RYZEN5600X" data-price="1200" data-socket="AM4" data-power="65" data-score="80">AMD Ryzen 5 5600X (65W)</option>
+                <option value="I510400F" data-price="1000" data-socket="LGA1200" data-power="65" data-score="60">Intel Core i5-10400F (65W)</option>
+                <option value="RYZEN5800X" data-price="1600" data-socket="AM4" data-power="105" data-score="90">AMD Ryzen 7 5800X (105W)</option>
+                <option value="I710700K" data-price="1800" data-socket="LGA1200" data-power="125" data-score="100">Intel Core i7-10700K (125W)</option>
+
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="psu-select" class="form-label">Fonte de Alimentação:</label>
+              <select id="psu-select" class="form-select">
+                <option value="">-- Selecione uma fonte --</option>
+                <option value="EVGA500W" data-price="300" data-watt="500">EVGA 500W</option>
+                <option value="Corsair550" data-price="554" data-watt="550">Corsair 550w</option>
+                <option value="Corsair650W" data-price="400" data-watt="650">Corsair 650W</option>
+                <option value="Corsair700w" data-price="461" data-watt="700">Corsair 700w</option>
+                <option value="Thermaltake750W" data-price="500" data-watt="750">Thermaltake 750W</option>
+                <option value="Corsair800" data-price="800" data-watt="800">Corsair 800w</option>
+                <option value="CoolerMaster850W" data-price="550" data-watt="850">Cooler Master 850W</option>
+                <option value="Corsair900" data-price="600" data-watt="900">Corsair 900W</option>
+                <option value="Corsair1000" data-price="889" data-watt="1000">Corsair 1000W</option>
+                <option value="Corsair1200" data-price="943" data-watt="1200">Corsair 1200W</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="ssd-select" class="form-label">SSD:</label>
+              <select id="ssd-select" class="form-select">
+                <option value="">-- Selecione um SSD --</option>
+                <option value="Samsung970" data-price="300">Samsung 970 Evo 500GB</option>
+                <option value="KingstonA2000" data-price="400">Kingston A2000 1TB</option>
+                <option value="CrucialMX500" data-price="350">Crucial MX500 1TB</option>
+                <option value="Kingstone2"
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="cooler-select" class="form-label">Cooler:</label>
+              <select id="cooler-select" class="form-select">
+                <option value="">-- Selecione um cooler --</option>
+                <option value="CoolerMaster212" data-price="250">Cooler Master Hyper 212 (Air)</option>
+                <option value="NZXTKraken" data-price="1000">NZXT Kraken X53 (Líquido)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="ram-select" class="form-label">Memória RAM:</label>
+              <select id="ram-select" class="form-select">
+                <option value="">-- Selecione uma memória RAM --</option>
+                <option value="CorsairVengeance16" data-price="400">Corsair Vengeance 16GB DDR4</option>
+                <option value="GSkillFury16" data-price="380">G.Skill 16GB DDR4</option>
+                <option value="KingstonFury16" data-price="390">Kingston Fury 16GB DDR4</option>
+              </select>
+            </div>
+
+            <!-- Botão Verificar Compatibilidade -->
+            <div class="mb-3">
+              <button id="check-compatibility" class="btn btn-warning w-100">Verificar Compatibilidade</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumo da configuração -->
+        <div class="col-md-6">
+          <div class="p-4 rounded shadow energy-panel">
+            <h2 class="mb-3 text-accent">Resumo da Configuração</h2>
+            <p id="compatibility-message" class="text-warning"></p>
+            <p id="power-message" class="text-info"></p>
+            <p><strong>Total:</strong> R$ <span id="total-price">0</span></p>
+            <ul id="selected-parts-list" class="list-group mb-3"></ul>
+
+      <!-- Simulação de FPS -->
+      <div class="row mt-4">
+        <div class="col">
+          <div class="p-4 rounded shadow energy-panel">
+            <h2 class="text-accent">Simulação de FPS</h2>
+            <div class="mb-3">
+              <label for="game-select" class="form-label">Escolha um jogo:</label>
+              <select id="game-select" class="form-select">
+                <option value="">-- Selecione um jogo --</option>
+                <option value="Fortnite">Fortnite</option>
+                <option value="Valorant">Valorant</option>
+                <option value="Witcher3">The Witcher 3</option>
+                <option value="Cyberpunk2077">Cyberpunk 2077</option>
+              </select>
+            </div>
+            <p>Estimativa de FPS: <span id="fps-result" class="fw-bold text-success">0</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões adicionais -->
+      <div class="mt-4 d-flex gap-2">
+        <a href="SEU_LINK_AFILIADO_AQUI" target="_blank" class="btn btn-amazon">Compre na Amazon</a>
+      <!-- Botão Guia de Builds -->
+
+      <a href="guia-builds.html" class="btn btn-primary">Guia de Builds</a>
+      <a href="Guia de placas de video target="_blank>Ir para o Google em nova página</a>
+
+        <a href="comunidade-vip.html" class="btn-comunidade-vip">Comunidade VIP</a>
+      </div>
+
+      <!-- Chatbot técnico -->
+      <div class="row mt-5">
+        <div class="col">
+          <div class="p-4 rounded shadow energy-panel">
+            <h2 class="text-accent mb-3">Chatbot Técnico</h2>
+            <div class="input-group mb-3">
+              <input type="text" id="chat-input" class="form-control" placeholder="Digite sua pergunta técnica aqui...">
+              <button id="chat-send" class="btn btn-accent">Enviar</button>
+  
+            </div>
+            <div id="chat-response" class="border rounded p-3" style="min-height:120px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center mt-5 text-secondary">
+      <p>DreamPC V.1 - O MELHOR DO BRASIL E DO MUNDO !
+
+      </p>
+    </footer>
+  </div>
+
+  <!-- Script principal -->
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
